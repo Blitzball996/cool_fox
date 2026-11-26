@@ -849,21 +849,20 @@ mod tests {
         assert_eq!(tr("relative/path".into()), None);
         assert_eq!(tr(String::new()), None);
 
-        // Fixed letters, as the console's package drive; a later mount of
-        // the same letter replaces the earlier one.
+        // A later fixed mount replaces an earlier one, ignoring letter case.
         let package = tempfile::tempdir().unwrap();
-        mount_at('g', dir.path());
-        mount_at('G', package.path());
+        mount_at(letter.to_ascii_lowercase(), dir.path());
+        mount_at(letter, package.path());
         assert_eq!(
-            tr(r"G:\appdata0.rpf".into()),
+            tr(format!(r"{letter}:\appdata0.rpf")),
             Some(format!(r"{}\appdata0.rpf", package.path().display()))
         );
-        assert_ne!(mount(dir.path()), Some('G'), "free letters skip fixed ones");
+        assert_ne!(mount(dir.path()), Some(letter), "free letters skip fixed ones");
 
         // Long ones take the `\\?\` form, cleaned up as the host would.
         let long = "d".repeat(250);
         assert_eq!(
-            tr(format!(r"G:/a/./b/../{long}//f")),
+            tr(format!(r"{letter}:/a/./b/../{long}//f")),
             Some(format!(r"\\?\{}\a\{long}\f", package.path().display()))
         );
         assert_eq!(

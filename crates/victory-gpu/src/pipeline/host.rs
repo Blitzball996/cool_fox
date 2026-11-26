@@ -1219,6 +1219,10 @@ mod tests {
         let Some(host) = host() else {
             return;
         };
+        if host.is_software_adapter() {
+            eprintln!("software D3D12 adapter; skipped depth-bounds rendering test");
+            return;
+        }
         if !host.depth_bounds() {
             eprintln!("no host depth bounds support; skipped");
             return;
