@@ -2301,7 +2301,7 @@ impl State {
         if first {
             BAKED_MS.store(0, Ordering::Relaxed);
         }
-        if !is_bake && !(first && early_ms > 0) {
+        if !(is_bake || first && early_ms > 0) {
             return;
         }
         let Some(heap) = self

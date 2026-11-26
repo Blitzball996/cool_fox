@@ -1238,12 +1238,12 @@ mod host {
             // SAFETY: room for the state.
             if unsafe { XInputGetState(slot as u32, &mut state) } != 0 {
                 self.empty_until[slot] = Some(Instant::now() + EMPTY_SLOT_RECHECK);
-                if is_dualsense(slot) {
-                    if let Some(pad) = dualsense_state(slot) {
-                        self.dualsense[slot] = true;
-                        tracing::info!(slot, "DualSense connected through WinMM");
-                        return Some(pad);
-                    }
+                if is_dualsense(slot)
+                    && let Some(pad) = dualsense_state(slot)
+                {
+                    self.dualsense[slot] = true;
+                    tracing::info!(slot, "DualSense connected through WinMM");
+                    return Some(pad);
                 }
                 return None;
             }

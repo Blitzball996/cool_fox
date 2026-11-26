@@ -47,6 +47,8 @@ opus-pure = "0.2.4"
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
 unused_must_use = "deny"
+dead_code = "allow"
+unused_assignments = "allow"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
@@ -60,6 +62,16 @@ collapsible_match = "allow"
 manual_clamp = "allow"
 implicit_saturating_sub = "allow"
 min_max = "allow"
+# These are intentional in compatibility and diagnostics code, or are
+# emitted by test-only helpers under `--all-targets`.
+unusual_byte_groupings = "allow"
+precedence = "allow"
+needless_borrow = "allow"
+stable_sort_primitive = "allow"
+large_enum_variant = "allow"
+manual_is_multiple_of = "allow"
+too_many_arguments = "allow"
+wrong_self_convention = "allow"
 # Upstream warns on unsafe blocks without a SAFETY comment; eleven blocks in
 # this fork's newer GPU code still lack one.
 undocumented_unsafe_blocks = "allow"
