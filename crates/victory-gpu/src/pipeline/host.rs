@@ -1220,7 +1220,7 @@ mod tests {
             return;
         };
         if host.is_software_adapter() {
-            eprintln!("software D3D12 adapter; skipped depth-bounds rendering test");
+            eprintln!("software or unidentified D3D12 adapter; skipped depth-bounds rendering test");
             return;
         }
         if !host.depth_bounds() {

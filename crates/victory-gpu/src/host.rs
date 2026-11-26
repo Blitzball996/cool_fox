@@ -4012,7 +4012,9 @@ impl Host {
             .as_ref()
             .and_then(|adapter| adapter.cast::<IDXGIAdapter1>().ok())
             .and_then(|adapter| unsafe { adapter.GetDesc1().ok() })
-            .is_some_and(|desc| desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE.0 as u32 != 0)
+            .is_none_or(|desc| {
+                desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE.0 as u32 != 0 || desc.VendorId == 0x1414
+            })
     }
 
     /// A new list, open for recording.
