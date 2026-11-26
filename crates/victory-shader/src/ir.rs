@@ -893,7 +893,7 @@ pub(crate) fn without_skips(p: &Program, deep: bool) -> Option<Program> {
         let Exit::Branch { taken, not_taken } = p.blocks[b].exit else {
             continue;
         };
-        if !p.blocks[b].insts.last().is_some_and(|i| i.name() == "s_cbranch_execz") {
+        if p.blocks[b].insts.last().is_none_or(|i| i.name() != "s_cbranch_execz") {
             continue;
         }
         if ends(taken) || skipped(b, taken, not_taken).is_some() {

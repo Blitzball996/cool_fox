@@ -4242,7 +4242,7 @@ impl<'a> Lower<'a> {
         let (i1t, i32t) = (self.s.t.i1, self.s.t.i32);
         let some = self.s.op(at, "waveAnyTrue", Attr::NoUnwind, i1t, 113, &[bit]);
         self.s.flags |= flags::WAVE_OPS;
-        if !self.exchange.as_ref().is_some_and(|e| !e.1) {
+        if self.exchange.as_ref().is_none_or(|e| e.1) {
             return Ok(some);
         }
         if !made.is_none_or(|b| self.all_lanes(b)) {
@@ -4270,7 +4270,7 @@ impl<'a> Lower<'a> {
             let (name, code) = if any { ("waveAnyTrue", 113) } else { ("waveAllTrue", 114) };
             return Ok(self.s.op(c, name, Attr::NoUnwind, i1t, code, &[mine]));
         }
-        if self.local || !self.exchange.as_ref().is_some_and(|e| !e.1) {
+        if self.local || self.exchange.as_ref().is_none_or(|e| e.1) {
             return Err(WHY);
         }
         if !self.all_lanes(b) {
@@ -10929,7 +10929,7 @@ impl<'a> Lower<'a> {
                 let x = self.i32_of(v)?;
                 // A 16-bit integer, extended by the view's sign: the same
                 // number either way only if it is known to be small.
-                if *d16 && !self.s.m.int_k(x).is_some_and(|(_, k)| k < 0x8000) {
+                if *d16 && self.s.m.int_k(x).is_none_or(|(_, k)| k >= 0x8000) {
                     return Err("a 16-bit image store of one channel");
                 }
                 let h = self.handle(site, src, false, (kind | 0x1000 | rov, 0x105))?;
